@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Payment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* LEFT SECTION */
+
+        .summary {
+            width: 50%;
+            background: #279f7c;
+            color: white;
+            padding: 80px 11%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            font-size: 30px;
+        }
+
+        .small-text {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .price span {
+            font-size: 10px;
+            font-weight: normal;
+            line-height: 15px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin: 20px 0;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+
+        .details small {
+            display: block;
+            margin-top: 8px;
+            opacity: 0.6;
+        }
+
+        .amount {
+            text-align: right;
+        }
+
+        .promo input {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 5px;
+            margin-left: 8px;
+            width: 75px;
+            font-size: 9px;
+        }
+
+        .promo input::placeholder {
+            color: white;
+        }
+
+        .total {
+            font-weight: bold;
+        }
+
+        footer {
+            font-size: 11px;
+            margin-top: 60px;
+        }
+
+        /* RIGHT SECTION */
+
+        .payment {
+            width: 50%;
+            background: #fafafa;
+            padding: 65px 8%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .payment-content {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .payment h2 {
+            font-size: 23px;
+            color: #151927;
+            margin-bottom: 15px;
+        }
+
+        .email {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            margin: 18px 0 9px;
+            color: #222;
+        }
+
+        label span {
+            color: red;
+        }
+
+        input, select {
+            width: 100%;
+            height: 40px;
+            padding: 0 13px;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            background: transparent;
+            outline: none;
+            font-size: 11px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input:focus, select:focus {
+            border-color: #279f7c;
+        }
+
+        input::placeholder {
+            color: #aeb3bd;
+        }
+
+        .card-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .card-row input,
+        .card-row select {
+            width: 50%;
+        }
+
+        button {
+            width: 100%;
+            height: 43px;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #279f7c;
+        }
+
+        .terms {
+            font-size: 10px;
+            color: #777;
+            line-height: 17px;
+            margin-top: 22px;
+        }
+
+        /* TABLET RESPONSIVENESS */
+
+        @media screen and (max-width: 900px) {
+            .summary {
+                padding: 60px 6%;
+            }
+
+            .payment {
+                padding: 60px 5%;
+            }
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media screen and (max-width: 650px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .summary,
+            .payment {
+                width: 100%;
+            }
+
+            .summary {
+                min-height: 430px;
+                padding: 35px 25px;
+            }
+
+            .payment {
+                padding: 40px 25px;
+            }
+
+            .payment-content {
+                max-width: 100%;
+            }
+
+            .payment h2 {
+                font-size: 22px;
+            }
+
+            .price {
+                font-size: 28px;
+            }
+
+            footer {
+                margin-top: 60px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SECTION -->
+
+        <div class="summary">
+
+            <div class="summary-content">
+
+                <a href="#" class="back">&#8249;</a>
+
+                <p class="small-text">
+                    Subscribe to Engage Plans
+                </p>
+
+                <div class="price">
+                    US$72,00
+                    <span>PER<br>TAHUN</span>
+                </div>
+
+                <hr>
+
+                <div class="details">
+                    <div>
+                        <p>Engage Plan</p>
+                        <small>Billed annually</small>
+                    </div>
+
+                    <div class="amount">
+                        <p>US$72,00</p>
+                        <small>US$72,00 per employee</small>
+                    </div>
+                </div>
+
+                <div class="details">
+                    <p>Sub Total</p>
+                    <p>US$72,00</p>
+                </div>
+
+                <hr>
+
+                <div class="details promo">
+                    <div>
+                        Promo Code
+                        <input type="text" placeholder="INPUT CODE">
+                    </div>
+                    <p>$0</p>
+                </div>
+
+                <hr>
+
+                <div class="details total">
+                    <p>Total</p>
+                    <p>US$72,00</p>
+                </div>
+
+            </div>
+
+            <footer>
+                © 2023 Humanline. All rights reserved.
+            </footer>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div class="payment">
+
+            <div class="payment-content">
+
+                <h2>Pay with card</h2>
+
+                <p class="email">
+                    Email : contact@unpixel.com
+                </p>
+
+                <form>
+
+                    <label>
+                        Card Information <span>*</span>
+                    </label>
+
+                    <input type="text"
+                        placeholder="1234 1234 1234 1234"
+                        required>
+
+                    <div class="card-row">
+                        <input type="text"
+                            placeholder="MM/YY"
+                            required>
+
+                        <input type="text"
+                            placeholder="CVC"
+                            required>
+                    </div>
+
+                    <label>
+                        Name On Card <span>*</span>
+                    </label>
+
+                    <input type="text"
+                        placeholder="Input your full name"
+                        required>
+
+                    <label>
+                        Address <span>*</span>
+                    </label>
+
+                    <select required>
+                        <option value="Indonesia">Indonesia</option>
+                        <option>Nigeria</option>
+                        <option>Singapore</option>
+                        <option>United States</option>
+                    </select>
+
+                    <input type="text"
+                        placeholder="Address"
+                        required>
+
+                    <select required>
+                        <option value="">City</option>
+                        <option>Jakarta</option>
+                        <option>Bandung</option>
+                        <option>Surabaya</option>
+                    </select>
+
+                    <div class="card-row">
+                        <select required>
+                            <option value="">Province</option>
+                            <option>Bali</option>
+                            <option>West Java</option>
+                            <option>East Java</option>
+                        </select>
+
+                        <input type="text"
+                            placeholder="Code"
+                            required>
+                    </div>
+
+                    <button type="submit">
+                        Subscribe
+                    </button>
+
+                </form>
+
+                <p class="terms">
+                    By confirming your subscription, you authorize
+                    Humanline Inc. charge your card for this payment
+                    and future payments according to their terms.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
